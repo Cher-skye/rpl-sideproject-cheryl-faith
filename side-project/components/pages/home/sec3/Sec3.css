@@ -1,0 +1,233 @@
+section.section-3 {
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    margin-top: min(-3vh, -3vw);
+
+    .wrap-container {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .content-container {
+        width: 100%;
+        max-width: 1920px;
+        padding: min(8vh, 4.5vw) 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .sec3-header {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0 min(17.8vh, 17.8vw);
+        margin-bottom: min(8.5vh, 5.8vw);
+        display: flex;
+        justify-content: center;
+
+        h2 {
+            font-size: min(6.2vh, 3.5vw);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--navy);
+            text-align: center;
+        }
+    }
+
+    .sec3-swiper-area {
+        width: 100%;
+
+        .review-swiper {
+            width: 100%;
+            box-sizing: border-box;
+            padding: min(1.5vh, 0.8vw) min(14.8vh, 14.8vw) min(3.5vh, 2vw) min(30.8vh, 30.8vw);
+            overflow: visible;
+
+            .swiper-wrapper {
+                align-items: flex-start;
+            }
+        }
+
+        .review-slide {
+            width: 360px;
+            flex-shrink: 0;
+            height: auto;
+            margin-right: min(3.5vh, 1.8vw);
+        }
+
+        .review-card {
+            width: 100%;
+            height: auto;
+            box-sizing: border-box;
+            background: var(--white);
+            border-radius: 8px;
+            padding: 44px 36px;
+            box-shadow: 0 min(1.4vh, 1vw) min(3vh, 2.2vw) rgba(35, 35, 64, 0.2);
+            display: flex;
+            flex-direction: column;
+
+            .stars-img {
+                margin-bottom: 24px;
+                display: flex;
+                align-items: center;
+
+                img {
+                    width: 136px;
+                    height: auto;
+                    object-fit: contain;
+                }
+            }
+
+            .review-text {
+                font-size: 16px;
+                line-height: 1.65;
+                color: rgba(35, 35, 64, 0.85);
+                margin-bottom: 34px;
+            }
+
+            .reviewer-info {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+
+                .avatar {
+                    width: 52px;
+                    height: 52px;
+                    border-radius: 50%;
+                    overflow: hidden;
+                    flex-shrink: 0;
+
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                    }
+                }
+
+                .meta {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 4px;
+
+                    h4 {
+                        font-size: 17px;
+                        font-weight: 600;
+                        color: var(--navy);
+                        line-height: 1.2;
+                    }
+
+                    span {
+                        font-size: 13px;
+                        color: var(--primary-light);
+                        line-height: 1.2;
+                    }
+                }
+            }
+        }
+    }
+
+    /* arr */
+    .sec3-nav {
+        width: 100%;
+        box-sizing: border-box;
+        padding: min(2.5vh, 1.4vw) min(17.8vh, 17.8vw) 0 min(17.8vh, 17.8vw);
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: min(2.4vh, 1.4vw);
+
+        .nav-arrow-btn {
+            background: transparent;
+            border: none;
+            color: var(--primary);
+            font-size: min(3.4vh, 1.9vw);
+            line-height: 1;
+            cursor: pointer;
+            padding: min(0.6vh, 0.35vw);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+
+            &:hover {
+                transform: scale(1.12);
+            }
+
+            &:active {
+                opacity: 0.7;
+            }
+        }
+    }
+
+    /* TABLET */
+    @media screen and (max-width: 1024px) {
+        .sec3-header {
+            padding: 0 min(5vh, 5vw);
+
+            h2 {
+                font-size: min(5vh, 4.5vw);
+                max-width: min(42vh, 42vw);
+                margin-bottom: min(5.5vh, 3.8vw);
+                text-align: center !important;
+            }
+        }
+
+        .sec3-swiper-area {
+            .review-swiper {
+                padding-left: min(5vh, 5vw);
+                padding-right: min(5vh, 5vw);
+            }
+
+            .review-slide {
+                width: 340px !important;
+                margin-right: min(3vh, 3vw);
+            }
+        }
+
+        .sec3-nav {
+            padding: min(2.5vh, 2.5vw) min(5vh, 5vw) 0 min(5vh, 5vw);
+
+            .nav-arrow-btn {
+                font-size: min(3.4vh, 3.5vw);
+            }
+        }
+    }
+
+    /* MOBILE */
+    @media screen and (max-width: 720px) {
+        .sec3-header {
+            padding: 0 min(3vh, 6vw);
+            margin-top: min(-10vh, -10vw);
+
+            h2 {
+                font-size: min(4.5vh, 6.8vw);
+                max-width: min(35vh, 55vw);
+                margin-bottom: min(5.5vh, 5.8vw);
+                text-align: center !important;
+            }
+        }
+
+        .sec3-swiper-area {
+            .review-swiper {
+                padding-left: min(3vh, 6vw);
+                padding-right: min(3vh, 6vw);
+            }
+
+            .review-slide {
+                width: 310px !important;
+                margin-right: min(2.4vh, 4.5vw);
+            }
+        }
+
+        .sec3-nav {
+            padding: min(2.5vh, 5vw) min(3vh, 6vw) 0 min(3vh, 6vw);
+
+            .nav-arrow-btn {
+                font-size: min(3.4vh, 6vw);
+            }
+        }
+    }
+}

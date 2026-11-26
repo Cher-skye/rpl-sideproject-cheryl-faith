@@ -1,0 +1,345 @@
+footer.footer-section {
+    width: 100%;
+    overflow: hidden;
+    background: var(--navy, #232340);
+    color: var(--white, #ffffff);
+
+    .wrap-container {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .content-container {
+        width: 100%;
+        max-width: 1920px;
+        box-sizing: border-box;
+        padding: min(9vh, 5vw) min(17.8vh, 17.8vw) min(5vh, 3vw) min(17.8vh, 17.8vw);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: min(12vh, 7vw);
+    }
+
+    .footer-top {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1.2fr 3fr 1.35fr;
+        align-items: flex-start;
+        gap: min(4vh, 2.5vw);
+    }
+
+    .footer-links-group {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: min(3vh, 2vw);
+    }
+
+    .footer-brand {
+        display: flex;
+        flex-direction: column;
+        gap: min(2vh, 1.2vw);
+
+        .footer-logo {
+            font-size: min(6.8vh, 6.8vw);
+            font-weight: 700;
+            color: var(--white, #ffffff);
+            letter-spacing: min(-0.08vh, -0.05vw);
+            line-height: 1;
+            cursor: pointer;
+
+            span {
+                color: var(--primary, #5468e7);
+            }
+        }
+
+        .footer-tagline {
+            font-size: min(1.8vh, 1vw);
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.85);
+            white-space: pre-line;
+        }
+    }
+
+    /* LINK */
+    .footer-col {
+        display: flex;
+        flex-direction: column;
+        gap: min(2.2vh, 1.3vw);
+
+        h4 {
+            font-size: min(2.4vh, 1.35vw);
+            font-weight: 500;
+            color: var(--primary, #5468e7);
+            line-height: 1.2;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: min(1.6vh, 0.9vw);
+
+            li a {
+                font-size: min(1.8vh, 1vw);
+                line-height: 1.6;
+                color: rgba(255, 255, 255, 0.85);
+                white-space: pre-line;
+                transition: color 0.2s ease;
+
+                &:hover {
+                    color: var(--white, #ffffff);
+                }
+            }
+        }
+    }
+
+    /* NEWSLETTER */
+    .footer-newsletter {
+        width: 100%;
+
+        .newsletter-sub {
+            font-size: min(1.8vh, 1vw);
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.85);
+            margin-top: min(-0.6vh, -0.35vw);
+        }
+
+        .newsletter-form {
+            width: 100%;
+
+            .input-wrapper {
+                position: relative;
+                display: flex;
+                align-items: center;
+                width: 100%;
+                height: min(5.6vh, 3.2vw);
+
+                input {
+                    width: 100%;
+                    height: 100%;
+                    box-sizing: border-box;
+                    padding: 0 min(5.2vh, 3vw) 0 min(2vh, 1.1vw);
+                    border-radius: min(0.6vh, 0.35vw);
+                    border: none;
+                    outline: none;
+                    background: rgba(245, 245, 255, 0.24);
+                    color: var(--white, #ffffff);
+                    font-size: min(1.8vh, 1vw);
+                    line-height: 1;
+
+                    &::placeholder {
+                        color: rgba(255, 255, 255, 0.75);
+                    }
+                }
+
+                .arrow-btn {
+                    position: absolute;
+                    right: min(1.6vh, 0.9vw);
+                    top: 50%;
+                    transform: translateY(-50%);
+                    background: transparent;
+                    border: none;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    cursor: pointer;
+
+                    img {
+                        width: min(2vh, 2vw);
+                        height: auto;
+                        object-fit: contain;
+                        filter: brightness(0) invert(1);
+                    }
+                }
+            }
+        }
+    }
+
+    /* COPYRIGHT */
+    .footer-bottom {
+        width: 100%;
+
+        span {
+            font-size: min(1.7vh, 0.95vw);
+            color: rgba(255, 255, 255, 0.7);
+        }
+    }
+
+    /* LAPTOP KECIL / TRANSISI MENUJU TABLET */
+    @media screen and (max-width: 1366px) and (min-width: 1025px) {
+        .content-container {
+            padding: min(8vh, 5vw) min(8vh, 8vw) min(5vh, 3vw) min(8vh, 8vw);
+        }
+    }
+
+    /* Tablet */
+    @media screen and (max-width: 1024px) and (min-width: 721px) {
+        .content-container {
+            padding: min(6vh, 6vw) min(7vh, 7vw) min(4vh, 4vw) min(7vh, 7vw);
+            gap: min(6vh, 6vw);
+        }
+
+        .footer-top {
+            display: flex;
+            flex-direction: column;
+            gap: min(4.5vh, 4.5vw);
+        }
+
+        .footer-brand {
+            gap: min(1.5vh, 1.5vw);
+
+            .footer-logo {
+                font-size: min(5vh, 5vw);
+            }
+
+            .footer-tagline {
+                font-size: min(1.9vh, 1.9vw);
+            }
+        }
+
+        .footer-links-group {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: min(3vh, 3vw);
+        }
+
+        .footer-col {
+            gap: min(1.8vh, 1.8vw);
+
+            h4 {
+                font-size: min(2.3vh, 2.3vw);
+            }
+
+            ul {
+                gap: min(1.3vh, 1.3vw);
+
+                li a {
+                    font-size: min(1.8vh, 1.8vw);
+                }
+            }
+        }
+
+        .footer-newsletter {
+            max-width: min(48vh, 52vw);
+
+            .newsletter-sub {
+                font-size: min(1.8vh, 1.8vw);
+                margin-top: 0;
+            }
+
+            .newsletter-form .input-wrapper {
+                height: min(5.5vh, 5.5vw);
+
+                input {
+                    padding: 0 min(5vh, 5vw) 0 min(2vh, 2vw);
+                    font-size: min(1.8vh, 1.8vw);
+                    border-radius: min(0.6vh, 0.6vw);
+                }
+
+                .arrow-btn {
+                    right: min(1.8vh, 1.8vw);
+
+                    img {
+                        width: min(2.2vh, 2.2vw);
+                    }
+                }
+            }
+        }
+
+        .footer-bottom span {
+            font-size: min(1.7vh, 1.7vw);
+        }
+    }
+
+    /* Mobile */
+    @media screen and (max-width: 720px) {
+        .content-container {
+            max-width: none;
+            padding: min(6vh, 11vw) min(3vh, 6vw) min(4vh, 8vw) min(3vh, 6vw);
+            gap: min(5vh, 9vw);
+        }
+
+        .footer-top {
+            display: flex;
+            flex-direction: column;
+            gap: min(4vh, 8vw);
+        }
+
+        /* 1. Logo team. dan deskripsi */
+        .footer-brand {
+            order: 1;
+            gap: min(1.5vh, 3vw);
+
+            .footer-logo {
+                font-size: min(4vh, 7.5vw);
+            }
+
+            .footer-tagline {
+                font-size: min(1.9vh, 3.6vw);
+            }
+        }
+
+        /* 2. Stay up to date tepat di bawah logo & deskripsi */
+        .footer-newsletter {
+            order: 2;
+            max-width: min(50vh, 85vw);
+
+            .newsletter-sub {
+                font-size: min(1.9vh, 3.6vw);
+                margin-top: 0;
+            }
+
+            .newsletter-form .input-wrapper {
+                height: min(6vh, 12vw);
+
+                input {
+                    padding: 0 min(5vh, 10vw) 0 min(2vh, 4vw);
+                    font-size: min(2vh, 3.8vw);
+                    border-radius: min(0.6vh, 1vw);
+                }
+
+                .arrow-btn {
+                    right: min(2vh, 4vw);
+
+                    img {
+                        width: min(2.2vh, 4.2vw);
+                    }
+                }
+            }
+        }
+
+        /* 3. Daftar link (Company, Features, Contact Us) di bawahnya */
+        .footer-links-group {
+            order: 3;
+            display: flex;
+            flex-direction: column;
+            gap: min(4vh, 8vw);
+        }
+
+        .footer-col {
+            gap: min(1.5vh, 3vw);
+
+            h4 {
+                font-size: min(2.3vh, 4.4vw);
+            }
+
+            ul {
+                gap: min(1.2vh, 2.5vw);
+
+                li a {
+                    font-size: min(1.9vh, 3.6vw);
+                }
+            }
+        }
+
+        .footer-bottom span {
+            font-size: min(1.8vh, 3.4vw);
+        }
+    }
+}
