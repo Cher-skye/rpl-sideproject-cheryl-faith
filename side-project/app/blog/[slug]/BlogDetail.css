@@ -13,12 +13,42 @@ main.blog-detail-page {
         max-width: 1920px;
         box-sizing: border-box;
         padding: min(20vh, 14vw) min(17.8vh, 17.8vw) min(10vh, 8vw) min(17.8vh, 17.8vw);
+
+
+        .blog-detail-article,
+        .written-by-section,
+        .detail-divider,
+        .comment-section {
+            width: 100%;
+            max-width: min(90vh, 55vw);
+            margin-left: auto;
+            margin-right: auto;
+            text-align: left;
+        }
+
+        .detail-hero-image {
+            width: 100%;
+            margin: min(4vh, 2.5vw) 0;
+
+            img {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+        }
     }
 
     /* LAPTOP KECIL */
     @media screen and (max-width: 1366px) {
         .content-container {
             padding: min(18vh, 13vw) min(8vh, 8vw) min(8vh, 6vw) min(8vh, 8vw);
+
+            .blog-detail-article,
+            .written-by-section,
+            .detail-divider,
+            .comment-section {
+                max-width: min(95vh, 68vw);
+            }
         }
     }
 
@@ -27,6 +57,13 @@ main.blog-detail-page {
         .content-container {
             max-width: none;
             padding: min(15vh, 16vw) min(6vh, 6vw) min(8vh, 8vw) min(6vh, 6vw);
+
+            .blog-detail-article,
+            .written-by-section,
+            .detail-divider,
+            .comment-section {
+                max-width: 100%;
+            }
         }
     }
 
