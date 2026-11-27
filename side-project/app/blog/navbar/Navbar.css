@@ -1,0 +1,298 @@
+header.main-navbar.blog-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: transparent;
+    transition: transform 0.35s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+
+    &.scrolled {
+        background: var(--primary);
+        box-shadow: 0 min(0.5vh, 0.3vw) min(2.5vh, 1.5vw) rgba(0, 0, 0, 0.15);
+
+        .navbar-wrap {
+            padding: min(1.2vh, 1vw) min(17.8vh, 17.8vw);
+        }
+
+        .navbar {
+            .nav-logo {
+                color: var(--white);
+
+                span {
+                    color: var(--white);
+                }
+            }
+
+            .hamburger span {
+                background: var(--white);
+            }
+
+            .nav-menu {
+                a {
+                    text-decoration: none;
+                    color: var(--white);
+
+                    &:hover {
+                        color: var(--gray);
+                    }
+                }
+
+                .btn-nav {
+                    background: var(--white);
+                    color: var(--primary);
+
+                    &:hover {
+                        background: rgba(255, 255, 255, 0.5);
+                        color: var(--white);
+                    }
+                }
+            }
+        }
+
+        .mobile-dropdown .mobile-links a {
+            text-decoration: none;
+        }
+    }
+
+    /* scrolled */
+    &.hidden {
+        transform: translateY(-100%);
+    }
+
+    &.menu-open {
+        background: var(--primary);
+
+        .navbar .nav-logo,
+        .navbar .nav-logo span {
+            color: var(--white);
+        }
+
+        .mobile-dropdown .mobile-links a {
+            text-decoration: none;
+        }
+    }
+
+    .navbar-wrap {
+        width: 100vw;
+        max-width: 1920px;
+        box-sizing: border-box;
+        padding: min(5.8vh, 5.8vw) min(17.8vh, 17.8vw) 0 min(17.8vh, 17.8vw);
+        transition: padding 0.3s ease;
+    }
+
+    .navbar {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .nav-logo {
+            font-size: min(6.8vh, 6.8vw);
+            font-weight: 700;
+            color: var(--black);
+            letter-spacing: min(-0.08vh, -0.05vw);
+            line-height: 1;
+            cursor: pointer;
+            transition: font-size 0.2s ease;
+
+            span {
+                color: var(--primary);
+                transition: color 0.3s ease;
+            }
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: min(7.1vh, 8vw);
+            transition: gap 0.2s ease;
+
+            a {
+                color: var(--black);
+                text-decoration: underline;
+                text-underline-offset: min(0.5vh, 0.3vw);
+                font-size: min(2.35vh, 2.5vw);
+                font-weight: 500;
+                white-space: nowrap;
+                transition: color 0.2s ease, font-size 0.2s ease;
+
+                &:hover {
+                    color: var(--primary-light);
+                }
+            }
+
+            .btn-nav {
+                background: rgba(84, 104, 231, 0.55);
+                backdrop-filter: blur(min(0.5vh, 0.3vw));
+                color: var(--black);
+                border: none;
+                border-radius: min(0.6vh, 0.35vw);
+                padding: min(1.7vh, 0.75vw) min(5.6vh, 3vw);
+                font-size: min(2.6vh, 2.6vw);
+                font-weight: 500;
+                white-space: nowrap;
+                cursor: pointer;
+                transition: background 0.2s ease, color 0.2s ease, padding 0.2s ease, font-size 0.2s ease;
+
+                &:hover {
+                    background: rgba(84, 104, 231, 0.85);
+                    color: var(--white);
+                }
+            }
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: min(3.4vh, 6vw);
+            height: min(2.4vh, 4.4vw);
+            background: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            z-index: 60;
+
+            span {
+                display: block;
+                width: 100%;
+                height: min(0.38vh, 0.65vw);
+                background: var(--black);
+                border-radius: min(0.4vh, 0.6vw);
+                transition: transform 0.3s ease, opacity 0.3s ease;
+                transform-origin: center;
+            }
+
+            /* Ani */
+            &.active {
+                span {
+                    background: var(--white);
+                }
+                span:nth-child(1) {
+                    transform: translateY(min(1.01vh, 1.87vw)) rotate(45deg);
+                }
+                span:nth-child(2) {
+                    opacity: 0;
+                }
+                span:nth-child(3) {
+                    transform: translateY(min(-1.01vh, -1.87vw)) rotate(-45deg);
+                }
+            }
+        }
+    }
+
+    /* Dropdown */
+    .mobile-dropdown {
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        background: var(--primary);
+        transition: max-height 0.35s ease;
+
+        &.open {
+            max-height: min(60vh, 110vw);
+            border-top: min(0.15vh, 0.25vw) solid rgba(255, 255, 255, 0.15);
+        }
+
+        .mobile-links {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: min(2.4vh, 4.5vw);
+            padding: min(3vh, 5.5vw) min(6vh, 6vw) min(4vh, 7vw) min(6vh, 6vw);
+
+            a {
+                color: var(--white);
+                text-decoration: underline;
+                text-underline-offset: min(0.5vh, 0.8vw);
+                font-size: min(2.2vh, 4.2vw);
+                font-weight: 500;
+            }
+
+            .btn-nav-mobile {
+                margin-top: min(0.5vh, 1vw);
+                background: var(--white);
+                color: var(--primary);
+                border: none;
+                border-radius: min(0.8vh, 1.5vw);
+                padding: min(1.5vh, 2.8vw) min(3.4vh, 6.5vw);
+                font-size: min(2vh, 3.8vw);
+                font-weight: 600;
+                cursor: pointer;
+            }
+        }
+    }
+
+    /* LAPTOP KECIL */
+    @media screen and (max-width: 1366px) {
+        .navbar-wrap {
+            padding: min(4.5vh, 4vw) min(8vh, 8vw) 0 min(8vh, 8vw);
+        }
+
+        &.scrolled .navbar-wrap {
+            padding: min(1.2vh, 1vw) min(8vh, 8vw);
+        }
+
+        .navbar {
+            .nav-logo {
+                font-size: min(5.4vh, 4.5vw);
+            }
+
+            .nav-menu {
+                gap: min(4.2vh, 3.5vw);
+
+                a {
+                    font-size: min(2vh, 1.55vw);
+                }
+
+                .btn-nav {
+                    padding: min(1.4vh, 0.9vw) min(3.5vh, 2.4vw);
+                    font-size: min(2.1vh, 1.6vw);
+                }
+            }
+        }
+    }
+
+    /* TABLET & MOBILE */
+    @media screen and (max-width: 1024px) {
+        .navbar-wrap,
+        &.scrolled .navbar-wrap {
+            max-width: none;
+            padding: min(2.4vh, 3.2vw) min(6vh, 6vw);
+        }
+
+        .navbar {
+            .nav-logo {
+                font-size: min(4.5vh, 6.5vw);
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+    }
+
+    /* MOBILE */
+    @media screen and (max-width: 600px) {
+        .navbar-wrap,
+        &.scrolled .navbar-wrap {
+            padding: min(2.2vh, 4.5vw) min(3vh, 6vw);
+        }
+
+        .navbar .nav-logo {
+            font-size: min(4vh, 7.5vw);
+        }
+
+        .mobile-dropdown .mobile-links {
+            padding: min(2.5vh, 5vw) min(3vh, 6vw) min(3.5vh, 7vw) min(3vh, 6vw);
+        }
+    }
+}

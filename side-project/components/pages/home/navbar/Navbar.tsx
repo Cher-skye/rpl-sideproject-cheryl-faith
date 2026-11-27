@@ -53,7 +53,7 @@ export default function Navbar() {
 
     return (
         <header
-            className={`main-navbar ${isScrolled ? "scrolled" : ""} ${
+            className={`main-navbar home-nav ${isScrolled ? "scrolled" : ""} ${
                 isHidden ? "hidden" : ""
             } ${menuOpen ? "menu-open" : ""}`}
         >

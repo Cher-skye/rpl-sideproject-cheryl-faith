@@ -1,0 +1,39 @@
+main.blog-detail-page {
+    width: 100vw;
+    overflow-x: hidden;
+
+    .wrap-container {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .content-container {
+        width: 100vw;
+        max-width: 1920px;
+        box-sizing: border-box;
+        padding: min(20vh, 14vw) min(17.8vh, 17.8vw) min(10vh, 8vw) min(17.8vh, 17.8vw);
+    }
+
+    /* LAPTOP KECIL */
+    @media screen and (max-width: 1366px) {
+        .content-container {
+            padding: min(18vh, 13vw) min(8vh, 8vw) min(8vh, 6vw) min(8vh, 8vw);
+        }
+    }
+
+    /* TABLET */
+    @media screen and (max-width: 1024px) {
+        .content-container {
+            max-width: none;
+            padding: min(15vh, 16vw) min(6vh, 6vw) min(8vh, 8vw) min(6vh, 6vw);
+        }
+    }
+
+    /* MOBILE */
+    @media screen and (max-width: 600px) {
+        .content-container {
+            padding: min(13vh, 22vw) min(3vh, 6vw) min(6vh, 10vw) min(3vh, 6vw);
+        }
+    }
+}

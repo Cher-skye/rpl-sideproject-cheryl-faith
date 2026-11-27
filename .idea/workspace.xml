@@ -5,19 +5,19 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2e1b73be-3a0b-4d8d-a040-e87309d0f6ad" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/rpl-sideproject-cheryl-faith.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/side-project/app/globals.css" beforeDir="false" afterPath="$PROJECT_DIR$/side-project/app/globals.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/side-project/components/pages/home/footer/Footer.css" beforeDir="false" afterPath="$PROJECT_DIR$/side-project/components/pages/home/footer/Footer.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/side-project/app/blog/Blog.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/side-project/app/blog/[slug]/BlogDetail.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/side-project/app/blog/footer/Footer.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/side-project/app/blog/footer/Footer.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/side-project/app/blog/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/side-project/public/my-profile.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/side-project/app/blog/[slug]/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/side-project/app/blog/[slug]/page.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/side-project/components/pages/home/navbar/Navbar.css" beforeDir="false" afterPath="$PROJECT_DIR$/side-project/components/pages/home/navbar/Navbar.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/side-project/components/pages/home/navbar/Navbar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/side-project/components/pages/home/navbar/Navbar.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/side-project/components/pages/home/sec1/Sec1.css" beforeDir="false" afterPath="$PROJECT_DIR$/side-project/components/pages/home/sec1/Sec1.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/side-project/components/pages/home/sec2/Sec2.css" beforeDir="false" afterPath="$PROJECT_DIR$/side-project/components/pages/home/sec2/Sec2.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/side-project/components/pages/home/sec3/Sec3.css" beforeDir="false" afterPath="$PROJECT_DIR$/side-project/components/pages/home/sec3/Sec3.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/side-project/public/hero.png" beforeDir="false" afterPath="$PROJECT_DIR$/side-project/public/hero.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/side-project/components/pages/home/sec3/Sec3.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/side-project/components/pages/home/sec3/Sec3.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/side-project/lib/seo/schemas.ts" beforeDir="false" afterPath="$PROJECT_DIR$/side-project/lib/seo/schemas.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -25,65 +25,65 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="Git.Settings">
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/side-project" />
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.4370042357668062" />
-      <entry key="MS500" value="3.5981428678390497" />
-      <entry key="S2" value="6.6445030073373355" />
-      <entry key="S5" value="7.915045862447961" />
-      <entry key="S10" value="8.429887880539063" />
-      <entry key="S30" value="8.806747829988723" />
-      <entry key="S60" value="9.084903486915998" />
-      <entry key="M2" value="10.414966311299795" />
-      <entry key="M5" value="15.035576098931882" />
-      <entry key="M10" value="19.444195313085764" />
-      <entry key="M15" value="21.674525437418318" />
-      <entry key="M30" value="24.471441914125094" />
-      <entry key="H1" value="26.132092643377295" />
-      <entry key="H2" value="27.038428573778646" />
-      <entry key="H4" value="27.512082909200632" />
-      <entry key="D1" value="27.917670110155203" />
-      <entry key="W1" value="27.988213579275175" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0001313769683573" />
+      <entry key="S2" value="1.1070606349315026" />
+      <entry key="S5" value="1.4094363431755441" />
+      <entry key="S10" value="1.6618532053510702" />
+      <entry key="S30" value="2.2938027613448257" />
+      <entry key="S60" value="2.972887040728589" />
+      <entry key="M2" value="4.747983778596019" />
+      <entry key="M5" value="11.2025420025523" />
+      <entry key="M10" value="18.555309640603053" />
+      <entry key="M15" value="24.27360056718674" />
+      <entry key="M30" value="40.76330687685519" />
+      <entry key="H1" value="74.28800279802452" />
+      <entry key="H2" value="130.88673947727278" />
+      <entry key="H4" value="198.02389247250687" />
+      <entry key="D1" value="305.72015742661824" />
+      <entry key="W1" value="332.27003250408217" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="0.0" />
-      <entry key="M2" value="0.0" />
-      <entry key="M5" value="0.0" />
-      <entry key="M10" value="0.0" />
-      <entry key="M15" value="0.0" />
-      <entry key="M30" value="0.0" />
-      <entry key="H1" value="0.0" />
-      <entry key="H2" value="0.0" />
-      <entry key="H4" value="0.0" />
-      <entry key="D1" value="0.0" />
-      <entry key="W1" value="0.0" />
+      <entry key="MS500" value="4.429069718739257E-292" />
+      <entry key="S2" value="1.4507017306803553E-73" />
+      <entry key="S5" value="7.322039458966458E-30" />
+      <entry key="S10" value="2.7096272231712693E-15" />
+      <entry key="S30" value="1.548204565664096E-5" />
+      <entry key="S60" value="0.00497677936741054" />
+      <entry key="M2" value="0.09636581525238093" />
+      <entry key="M5" value="0.5893027468311471" />
+      <entry key="M10" value="1.0909092718030315" />
+      <entry key="M15" value="1.3939179217214386" />
+      <entry key="M30" value="2.4135295029362647" />
+      <entry key="H1" value="5.090552589689746" />
+      <entry key="H2" value="9.291800583195823" />
+      <entry key="H4" value="13.535713269084981" />
+      <entry key="D1" value="19.422010759519726" />
+      <entry key="W1" value="20.764295530021013" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.3329985580051271" />
-      <entry key="MS500" value="3.555048269649167" />
-      <entry key="S2" value="6.623848778913243" />
-      <entry key="S5" value="7.905109043829731" />
-      <entry key="S10" value="8.424579948671207" />
-      <entry key="S30" value="8.804895549945648" />
-      <entry key="S60" value="9.083942886939028" />
-      <entry key="M2" value="10.414402986103967" />
-      <entry key="M5" value="15.035251833535982" />
-      <entry key="M10" value="19.44399245039567" />
-      <entry key="M15" value="21.674377341943853" />
-      <entry key="M30" value="24.47136009718576" />
-      <entry key="H1" value="26.13204949016655" />
-      <entry key="H2" value="27.038406392920418" />
-      <entry key="H4" value="27.51207166195515" />
-      <entry key="D1" value="27.917668213327644" />
-      <entry key="W1" value="27.98821330774728" />
+      <entry key="MS100" value="0.012430257558670598" />
+      <entry key="MS500" value="0.41582003449926336" />
+      <entry key="S2" value="0.8577655404262478" />
+      <entry key="S5" value="1.2291486299021621" />
+      <entry key="S10" value="1.5380647807505428" />
+      <entry key="S30" value="2.237974014873826" />
+      <entry key="S60" value="2.945518956853699" />
+      <entry key="M2" value="4.821754307048692" />
+      <entry key="M5" value="11.770950093351177" />
+      <entry key="M10" value="19.628123559943617" />
+      <entry key="M15" value="25.650485748095452" />
+      <entry key="M30" value="43.15874415890848" />
+      <entry key="H1" value="79.35896809003704" />
+      <entry key="H2" value="140.1606196010005" />
+      <entry key="H4" value="211.54629792895398" />
+      <entry key="D1" value="325.1388843163555" />
+      <entry key="W1" value="353.03382306931985" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -104,15 +104,23 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "main",
     "javascript.preferred.runtime.type.id": "node",
-    "last_opened_file_path": "/home/sgt/Documents/GitHub/rpl-sideproject-cheryl-faith",
+    "last_opened_file_path": "/home/sgt/Documents/GitHub/rpl-sideproject-cheryl-faith/side-project/public",
     "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "ts.external.directory.path": "/home/sgt/Documents/GitHub/rpl-sideproject-cheryl-faith/side-project/node_modules/typescript/lib"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/side-project/public" />
+      <recent name="$PROJECT_DIR$/side-project/app/blog" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -128,7 +136,9 @@
       <option name="presentableId" value="Default" />
       <updated>1795684417350</updated>
       <workItem from="1795684419477" duration="38000" />
-      <workItem from="1795684473123" duration="1059000" />
+      <workItem from="1795684473123" duration="2880000" />
+      <workItem from="1795744954301" duration="10239000" />
+      <workItem from="1795758194403" duration="11873000" />
     </task>
     <servers />
   </component>

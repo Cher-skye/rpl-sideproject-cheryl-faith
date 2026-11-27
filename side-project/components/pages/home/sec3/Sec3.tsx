@@ -6,11 +6,9 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 
 import "swiper/css";
-import "swiper/css/navigation";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,31 +17,31 @@ const textData = {
     reviews: [
         {
             name: "Chealsea Morgan",
-            role: "CEO ot Subway",
+            role: "CEO of Subway",
             avatar: "/profile1.png",
             text: "Vestibulum eu quam nec neque pellentesque efficitur id eget nisl. Proin porta est convallis lacus blandit pretium sed non enim. Maecenas lacinia non orci at aliquam. Donec finibus, urna bibendum ultricies laoreet.",
         },
         {
             name: "Nick Cave",
-            role: "CMO ot Nokia",
+            role: "CMO of Nokia",
             avatar: "/profile2.png",
             text: "In a laoreet purus. Integer turpis quam, laoreet id orci nec, ultrices lacinia nunc. Aliquam erat volutpat. Curabitur fringilla in purus eget egestas. Etiam quis.",
         },
         {
             name: "Lana Rosenfeld",
-            role: "Senior VP ot Pinterest",
+            role: "Senior VP of Pinterest",
             avatar: "/profile3.png",
             text: "Aliquam pulvinar vestibulum blandit. Donec sed nisl libero. Fusce dignissim luctus sem eu dapibus. Pellentesque vulputate quam a quam volutpat, sed ullamcorper erat commodo.",
         },
         {
             name: "Giorgio Moroder",
-            role: "CTO ot Glovo",
+            role: "CTO of Glovo",
             avatar: "/profile4.png",
             text: "Porta nisl dolor, molestie pellentesque elit molestie in. Morbi metus neque, elementum ullamcorper hendrerit eget, tincidunt et nisi. Sed magna nunc.",
         },
         {
             name: "Young Lean",
-            role: "CEO ot Spotify",
+            role: "CEO of Spotify",
             avatar: "/profile5.png",
             text: "Integer turpis quam, laoreet id orci nec, ultrices lacinia nunc. Aliquam erat volutpat. Curabitur fringilla in purus eget egestas. Etiam quis.",
         },
@@ -56,18 +54,20 @@ export default function Sec3() {
 
     useEffect(() => {
         const ctx = gsap.context(() => {
-            gsap.from(".sec3-header h2", {
+            gsap.from([".sec3-header h2", ".review-card"], {
                 y: 50,
                 opacity: 0,
-                duration: 0.9,
+                duration: 0.8,
                 ease: "power3.out",
+                clearProps: "transform",
                 scrollTrigger: {
                     trigger: sectionRef.current,
-                    start: "top 50%",
+                    start: "top 65%",
                     once: true,
                 },
             });
 
+            // Horizontal scroll
             ScrollTrigger.create({
                 trigger: sectionRef.current,
                 start: "top top",
@@ -79,10 +79,9 @@ export default function Sec3() {
                     const swiper = swiperRef.current;
                     if (!swiper || swiper.destroyed) return;
 
-                    const maxTranslate = swiper.maxTranslate();
-                    const minTranslate = swiper.minTranslate();
                     const targetTranslate =
-                        minTranslate + (maxTranslate - minTranslate) * self.progress;
+                        swiper.minTranslate() +
+                        (swiper.maxTranslate() - swiper.minTranslate()) * self.progress;
 
                     swiper.setTransition(0);
                     swiper.setTranslate(targetTranslate);
@@ -95,18 +94,11 @@ export default function Sec3() {
         return () => ctx.revert();
     }, []);
 
-    const handlePrev = () => {
+    const slideBy = (direction: "prev" | "next") => {
         const swiper = swiperRef.current;
         if (!swiper) return;
         swiper.setTransition(400);
-        swiper.slidePrev();
-    };
-
-    const handleNext = () => {
-        const swiper = swiperRef.current;
-        if (!swiper) return;
-        swiper.setTransition(400);
-        swiper.slideNext();
+        direction === "prev" ? swiper.slidePrev() : swiper.slideNext();
     };
 
     return (
@@ -119,13 +111,11 @@ export default function Sec3() {
 
                     <div className="sec3-swiper-area">
                         <Swiper
-                            modules={[Navigation]}
                             onBeforeInit={(swiper) => {
                                 swiperRef.current = swiper;
                             }}
                             slidesPerView="auto"
                             grabCursor={true}
-                            watchSlidesProgress={true}
                             className="review-swiper"
                         >
                             {textData.reviews.map((item, idx) => (
@@ -165,7 +155,7 @@ export default function Sec3() {
                     <div className="sec3-nav">
                         <button
                             type="button"
-                            onClick={handlePrev}
+                            onClick={() => slideBy("prev")}
                             aria-label="Previous review"
                             className="nav-arrow-btn"
                         >
@@ -173,7 +163,7 @@ export default function Sec3() {
                         </button>
                         <button
                             type="button"
-                            onClick={handleNext}
+                            onClick={() => slideBy("next")}
                             aria-label="Next review"
                             className="nav-arrow-btn"
                         >

@@ -4,7 +4,7 @@ import {websiteConfig} from "@/lib/seo/index";
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "Bookind",
+  "name": "team.",
   "alternateName": websiteConfig.alternateName,
   "url": websiteConfig.url,
   "logo": `${websiteConfig.url}/logo.png`,

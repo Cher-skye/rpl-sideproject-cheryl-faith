@@ -1,0 +1,360 @@
+main.blog-page {
+    width: 100vw;
+    overflow-x: hidden;
+    background: var(--white);
+
+    .wrap-container {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .content-container {
+        width: 100vw;
+        max-width: 1920px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        padding: min(20vh, 14vw) min(17.8vh, 17.8vw) min(10vh, 8vw) min(17.8vh, 17.8vw);
+
+        .blog-header {
+            margin-bottom: min(6vh, 4vw);
+
+            h1 {
+                font-size: min(6.2vh, 3.5vw);
+                font-weight: 700;
+                line-height: 1.2;
+                color: var(--black);
+                margin: 0 0 min(2vh, 1.2vw) 0;
+            }
+
+            p {
+                font-size: min(2.2vh, 1.27vw);
+                color: var(--black);
+                line-height: 1.5;
+                margin: 0;
+            }
+        }
+
+        /* Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: min(4vh, 2.5vw);
+            width: 100%;
+        }
+
+        .blog-card {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+            background: var(--white);
+            border-radius: min(1vh, 0.6vw);
+            overflow: hidden;
+            box-shadow: 0 min(1.4vh, 1vw) min(3vh, 2.2vw) rgba(118, 118, 178, 0.35);
+
+            &:hover .card-image img {
+                transform: scale(1.07);
+            }
+
+            .card-image {
+                width: 100%;
+                aspect-ratio: 16 / 10;
+                overflow: hidden;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+                    transition: transform .3s;
+                }
+            }
+
+            .card-content {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                flex: 1;
+                padding: min(2.8vh, 1.8vw);
+                gap: min(5vh, 2vw);
+
+                .card-text {
+                    display: flex;
+                    flex-direction: column;
+                    gap: min(5vh, 2vw);
+
+                    h3 {
+                        font-size: min(4vh, 1.5vw);
+                        font-weight: 400;
+                        line-height: 1.3;
+                        color: var(--primary);
+                        margin: 0;
+                        /*max-width: min(42vh, 42vw);*/
+                        transition: 0.3s ease;
+
+                        &:hover {
+                            text-decoration: underline;
+                        }
+                    }
+
+                    p {
+                        font-size: min(1.8vh, 1.05vw);
+                        line-height: 1.5;
+                        margin: 0;
+                    }
+                }
+
+                .card-author {
+                    display: flex;
+                    align-items: center;
+                    gap: min(1.4vh, 0.8vw);
+
+                    .author-avatar {
+                        width: min(4.2vh, 2.5vw);
+                        height: min(4.2vh, 2.5vw);
+                        border-radius: 50%;
+                        object-fit: cover;
+                        flex-shrink: 0;
+                    }
+
+                    .author-meta {
+                        display: flex;
+                        align-items: center;
+                        flex-wrap: wrap;
+                        gap: min(1vh, 0.6vw);
+                        font-size: min(1.6vh, 0.95vw);
+                    }
+                }
+            }
+        }
+
+        /* Button */
+        .blog-pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: min(2.5vh, 1.5vw);
+            margin-top: min(7vh, 4.5vw);
+
+            .btn-pagination {
+                padding: min(1.7vh, 0.75vw) min(5.6vh, 3vw);
+                font-size: min(2vh, 1.15vw);
+                border: none;
+                border-radius: min(0.6vh, 0.35vw);
+                cursor: pointer;
+                background: rgba(84, 104, 231, 0.55);
+                color: var(--black);
+                transition: background 0.2s ease, color 0.2s ease, padding 0.2s ease, font-size 0.2s ease;
+
+                &:hover {
+                    background-color: var(--primary);
+                    color: var(--white);
+                }
+            }
+        }
+    }
+
+    /* LAPTOP KECIL */
+    @media screen and (max-width: 1366px) {
+        .content-container {
+            padding: min(18vh, 13vw) min(8vh, 8vw) min(8vh, 6vw) min(8vh, 8vw);
+
+            .blog-header {
+                h1 {
+                    font-size: min(5.6vh, 4.2vw);
+                }
+
+                p {
+                    font-size: min(2.1vh, 1.6vw);
+                }
+            }
+
+            .cards-grid {
+                gap: min(3vh, 2.2vw);
+            }
+
+            .blog-card .card-content {
+                padding: min(2.4vh, 1.8vw);
+
+                .card-text {
+                    h3 {
+                        font-size: min(2.3vh, 1.8vw);
+                    }
+
+                    p {
+                        font-size: min(1.7vh, 1.3vw);
+                    }
+                }
+
+                .card-author {
+                    .author-avatar {
+                        width: min(4vh, 3vw);
+                        height: min(4vh, 3vw);
+                    }
+
+                    .author-meta {
+                        font-size: min(1.5vh, 1.15vw);
+                    }
+                }
+            }
+
+            .blog-pagination .btn-pagination {
+                font-size: min(1.9vh, 1.4vw);
+            }
+        }
+    }
+
+    /* TABLET*/
+    @media screen and (max-width: 1024px) {
+        .content-container {
+            max-width: none;
+            padding: min(15vh, 16vw) min(6vh, 6vw) min(8vh, 8vw) min(6vh, 6vw);
+
+            .blog-header {
+                h1 {
+                    font-size: min(7.8vh, 7.8vw);
+                }
+
+                p {
+                    font-size: min(2.6vh, 2.8vw);
+                }
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: min(3vh, 3.5vw);
+            }
+
+            .blog-card {
+                border-radius: min(1.2vh, 1.4vw);
+
+                .card-content {
+                    padding: min(2.6vh, 3vw);
+                    gap: min(2.5vh, 3vw);
+
+                    .card-text {
+                        h3 {
+                            font-size: min(2.6vh, 3vw);
+                        }
+
+                        p {
+                            font-size: min(1.9vh, 2.2vw);
+                        }
+                    }
+
+                    .card-author {
+                        .author-avatar {
+                            width: min(4.2vh, 4.8vw);
+                            height: min(4.2vh, 4.8vw);
+                        }
+
+                        .author-meta {
+                            font-size: min(1.6vh, 1.9vw);
+                        }
+                    }
+                }
+            }
+
+            .blog-pagination .btn-pagination {
+                padding: min(1.6vh, 2vw) min(4vh, 4.5vw);
+                font-size: min(2vh, 2.3vw);
+            }
+        }
+    }
+
+    @media screen and (min-width: 850px) and (max-width: 1024px) {
+        .cards-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: min(3vh, 3.5vw);
+        }
+    }
+
+    /* MOBILE (1 Kolom) */
+    @media screen and (max-width: 600px) {
+        .content-container {
+            padding: min(13vh, 22vw) min(3vh, 6vw) min(6vh, 10vw) min(3vh, 6vw);
+
+            .blog-header {
+                margin-bottom: min(4vh, 7vw);
+
+                h1 {
+                    font-size: min(9.6vh, 9.6vw);
+                }
+
+                p {
+                    font-size: min(2.2vh, 4.2vw);
+                }
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: min(3vh, 6vw);
+            }
+
+            .blog-card {
+                border-radius: min(1.4vh, 2.8vw);
+
+                .card-content {
+                    padding: min(2.5vh, 5vw);
+                    gap: min(2.5vh, 5vw);
+
+                    .card-text {
+                        h3 {
+                            font-size: min(2.6vh, 5vw);
+                        }
+
+                        p {
+                            font-size: min(2vh, 3.8vw);
+                        }
+                    }
+
+                    .card-author {
+                        gap: min(1.5vh, 3vw);
+
+                        .author-avatar {
+                            width: min(4.5vh, 9vw);
+                            height: min(4.5vh, 9vw);
+                        }
+
+                        .author-meta {
+                            display: flex;
+                            flex-wrap: nowrap;
+                            align-items: stretch;
+                            gap: min(1.5vh, 3vw);
+                            font-size: min(1.7vh, 3.3vw);
+
+                            .author-name {
+                                max-width: min(10vh, 16vw);
+                                line-height: 1.3;
+                            }
+
+                            .author-divider {
+                                font-size: 0;
+                                width: min(0.2vh, 0.4vw);
+                                background-color: currentColor;
+                                opacity: 0.4;
+                            }
+
+                            .author-date {
+                                max-width: min(10vh, 16vw);
+                                line-height: 1.3;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .blog-pagination {
+                margin-top: min(5vh, 9vw);
+
+                .btn-pagination {
+                    padding: min(1.8vh, 3.5vw) min(4.5vh, 9vw);
+                    font-size: min(2vh, 3.8vw);
+                    border-radius: min(0.8vh, 1.6vw);
+                }
+            }
+        }
+    }
+}
