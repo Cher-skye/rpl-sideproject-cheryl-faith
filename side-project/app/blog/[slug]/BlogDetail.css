@@ -1,6 +1,8 @@
 main.blog-detail-page {
     width: 100vw;
     overflow-x: hidden;
+    background: var(--white);
+    color: #25313C;
 
     .wrap-container {
         width: 100%;
@@ -10,30 +12,177 @@ main.blog-detail-page {
 
     .content-container {
         width: 100vw;
-        max-width: 1920px;
+        max-width: min(178vh, 100vw);
         box-sizing: border-box;
-        padding: min(20vh, 14vw) min(17.8vh, 17.8vw) min(10vh, 8vw) min(17.8vh, 17.8vw);
+        padding: min(24vh, 19vw) min(8vh, 6vw) min(12vh, 8vw) min(8vh, 6vw);
 
-
-        .blog-detail-article,
+        .detail-header,
+        .detail-body,
         .written-by-section,
         .detail-divider,
         .comment-section {
             width: 100%;
-            max-width: min(90vh, 55vw);
+            max-width: min(82vh, 48.6vw);
             margin-left: auto;
             margin-right: auto;
             text-align: left;
         }
 
+        /* Header & Judul */
+        .detail-header {
+            h1 {
+                font-size: min(5.6vh, 3.3vw);
+                font-weight: 800;
+                line-height: 1.2;
+                color: #25313C;
+                margin: 0 0 min(2.8vh, 1.7vw) 0;
+            }
+
+            .detail-author {
+                display: flex;
+                align-items: center;
+                gap: min(1.8vh, 1.1vw);
+
+                .author-avatar {
+                    width: min(5.5vh, 3.3vw);
+                    height: min(5.5vh, 3.3vw);
+                    border-radius: 50%;
+                    object-fit: cover;
+                    flex-shrink: 0;
+                }
+
+                .author-meta {
+                    display: flex;
+                    align-items: center;
+                    gap: min(1.2vh, 0.7vw);
+                    font-size: min(1.7vh, 1vw);
+                    color: var(--primary-light);
+                }
+            }
+        }
+
         .detail-hero-image {
             width: 100%;
-            margin: min(4vh, 2.5vw) 0;
+            max-width: min(105vh, 62.5vw);
+            margin: min(7vh, 3.3vw) auto;
+            overflow: hidden;
 
             img {
                 width: 100%;
                 height: auto;
                 display: block;
+                object-fit: cover;
+                transform: scale(1.03);
+            }
+        }
+
+        /* Isi Artikel */
+        .detail-body {
+            p {
+                font-size: min(1.9vh, 1.15vw);
+                line-height: 1.8;
+                color: #25313C;
+                margin-bottom: min(2.8vh, 1.7vw);
+                white-space: pre-line;
+            }
+        }
+
+        /* Written By */
+        .written-by-section {
+            display: flex;
+            align-items: flex-start;
+            gap: min(2.4vh, 1.4vw);
+            margin-top: min(7.5vh, 4.5vw);
+
+            .author-avatar {
+                width: min(6.5vh, 3.9vw);
+                height: min(6.5vh, 3.9vw);
+                border-radius: 50%;
+                object-fit: cover;
+                flex-shrink: 0;
+            }
+
+            .written-by-info {
+                display: flex;
+                flex-direction: column;
+
+                .written-label {
+                    font-size: min(1.4vh, 0.85vw);
+                    font-weight: 700;
+                    letter-spacing: 0.08em;
+                    color: #C897E4;
+                    text-transform: uppercase;
+                    margin-bottom: min(0.5vh, 0.3vw);
+                }
+
+                .author-name {
+                    font-size: min(2.4vh, 1.4vw);
+                    font-weight: 600;
+                    color: #25313C;
+                    margin: 0 0 min(0.8vh, 0.5vw) 0;
+                }
+
+                .author-bio {
+                    font-size: min(1.7vh, 1vw);
+                    line-height: 1.6;
+                    color: #6D7D8B;
+                    margin: 0;
+                    max-width: min(52vh, 31vw);
+                }
+            }
+        }
+
+        /* Garis */
+        .detail-divider {
+            border: none;
+            border-top: 1px solid #BBC8D4;
+            margin: min(10.5vh, 5.3vw) auto;
+        }
+
+        /* Komentar */
+        .comment-section {
+            h3 {
+                font-size: min(2.2vh, 1.4vw);
+                font-weight: 300;
+                color: var(--black);
+                margin: 0 0 min(2.8vh, 1.7vw) 0;
+            }
+
+            .comment-input-box {
+                display: flex;
+                align-items: flex-start;
+                gap: min(2vh, 1.2vw);
+
+                .author-avatar {
+                    width: min(5.5vh, 3.3vw);
+                    height: min(5.5vh, 3.3vw);
+                    border-radius: 50%;
+                    object-fit: cover;
+                    flex-shrink: 0;
+                }
+
+                textarea {
+                    width: 100%;
+                    min-height: min(15vh, 9vw);
+                    padding: min(1.9vh, 1.15vw);
+                    border: 2.1px solid color-mix(in srgb, var(--primary-light) 64%, transparent);
+                    border-radius: min(0.5vh, 0.3vw);
+                    font-family: inherit;
+                    font-size: min(1.8vh, 1.05vw);
+                    resize: vertical;
+                    outline: none;
+                    box-sizing: border-box;
+                    background: transparent;
+                    transition: border-color ease-in-out .1s;
+
+                    &::placeholder {
+                        color: color-mix(in srgb, var(--black) 55%, transparent);
+                    }
+
+                    &:focus {
+                        border-color: var(--primary-light);
+                    }
+                }
             }
         }
     }
@@ -41,13 +190,18 @@ main.blog-detail-page {
     /* LAPTOP KECIL */
     @media screen and (max-width: 1366px) {
         .content-container {
-            padding: min(18vh, 13vw) min(8vh, 8vw) min(8vh, 6vw) min(8vh, 8vw);
+            padding: min(16vh, 18vw) min(6vh, 5vw) min(10vh, 7vw) min(6vh, 5vw);
 
-            .blog-detail-article,
+            .detail-header,
+            .detail-body,
             .written-by-section,
             .detail-divider,
             .comment-section {
-                max-width: min(95vh, 68vw);
+                max-width: min(88vh, 60vw);
+            }
+
+            .detail-hero-image {
+                max-width: min(108vh, 76vw);
             }
         }
     }
@@ -56,21 +210,192 @@ main.blog-detail-page {
     @media screen and (max-width: 1024px) {
         .content-container {
             max-width: none;
-            padding: min(15vh, 16vw) min(6vh, 6vw) min(8vh, 8vw) min(6vh, 6vw);
+            padding: min(16vh, 16vw) min(5vh, 6vw) min(9vh, 9vw) min(5vh, 6vw);
 
-            .blog-detail-article,
+            .detail-header,
+            .detail-body,
             .written-by-section,
             .detail-divider,
             .comment-section {
                 max-width: 100%;
             }
+
+            .written-by-section {
+                margin-top: min(10vh, 7.5vw);
+            }
+
+            .detail-hero-image {
+                width: 100vw;
+                max-width: 100vw;
+                margin-left: calc(-1 * min(5vh, 6vw));
+                margin-right: calc(-1 * min(5vh, 6vw));
+            }
+
+            .detail-header {
+                h1 {
+                    font-size: min(4.8vh, 5vw);
+                }
+
+                .detail-author {
+                    gap: min(1.6vh, 1.8vw);
+
+                    .author-avatar {
+                        width: min(5vh, 5.5vw);
+                        height: min(5vh, 5.5vw);
+                    }
+
+                    .author-meta {
+                        font-size: min(1.6vh, 1.8vw);
+                    }
+                }
+            }
+
+            .detail-body p {
+                font-size: min(1.8vh, 2vw);
+            }
+
+            .written-by-section {
+                .author-avatar {
+                    width: min(6vh, 6.5vw);
+                    height: min(6vh, 6.5vw);
+                }
+
+                .written-by-info {
+                    .written-label {
+                        font-size: min(1.3vh, 1.5vw);
+                    }
+
+                    .author-name {
+                        font-size: min(2.2vh, 2.4vw);
+                    }
+
+                    .author-bio {
+                        font-size: min(1.6vh, 1.8vw);
+                        max-width: min(60vh, 65vw);
+                    }
+                }
+            }
+
+            .comment-section {
+                h3 {
+                    font-size: min(2.2vh, 2.4vw);
+                }
+
+                .comment-input-box {
+                    .author-avatar {
+                        width: min(5vh, 5.5vw);
+                        height: min(5vh, 5.5vw);
+                    }
+
+                    textarea {
+                        min-height: min(14vh, 16vw);
+                        padding: min(1.8vh, 2vw);
+                        font-size: min(1.7vh, 1.9vw);
+                    }
+                }
+            }
         }
     }
 
     /* MOBILE */
-    @media screen and (max-width: 600px) {
+    @media screen and (max-width: 630px) {
         .content-container {
-            padding: min(13vh, 22vw) min(3vh, 6vw) min(6vh, 10vw) min(3vh, 6vw);
+            padding: min(12vh, 22vw) min(3vh, 5.5vw) min(8vh, 14vw) min(3vh, 5.5vw);
+
+            .detail-header {
+                h1 {
+                    font-size: min(4vh, 7.5vw);
+                    margin-bottom: min(2.2vh, 4vw);
+                }
+
+                .detail-author {
+                    gap: min(1.5vh, 3vw);
+
+                    .author-avatar {
+                        width: min(4.8vh, 9.5vw);
+                        height: min(4.8vh, 9.5vw);
+                    }
+
+                    .author-meta {
+                        font-size: min(1.5vh, 3.2vw);
+                        gap: min(1vh, 2vw);
+                    }
+                }
+            }
+
+            .detail-hero-image {
+                width: 100vw;
+                max-width: 100vw;
+                margin: min(4vh, 7.5vw) calc(-1 * min(3vh, 5.5vw));
+            }
+
+            .detail-body p {
+                font-size: min(1.8vh, 3.8vw);
+                margin-bottom: min(2.5vh, 5vw);
+            }
+
+            .written-by-section {
+                gap: min(1.8vh, 3.5vw);
+                margin-top: min(6vh, 11vw);
+
+                .author-avatar {
+                    width: min(5.5vh, 11vw);
+                    height: min(5.5vh, 11vw);
+                }
+
+                .written-by-info {
+                    .written-label {
+                        font-size: min(1.3vh, 2.8vw);
+                    }
+
+                    .author-name {
+                        font-size: min(2.1vh, 4.5vw);
+                    }
+
+                    .author-bio {
+                        font-size: min(1.6vh, 3.4vw);
+                        max-width: 100%;
+                    }
+                }
+            }
+
+            .detail-divider {
+                margin: min(4.5vh, 8.5vw) auto;
+            }
+
+            .comment-section {
+                h3 {
+                    font-size: min(2.1vh, 4.5vw);
+                    margin-bottom: min(2.2vh, 4vw);
+                }
+                .comment-input-box {
+                    gap: min(1.5vh, 3vw);
+                    .author-avatar {
+                        width: min(4.8vh, 9.5vw);
+                        height: min(4.8vh, 9.5vw);
+                    }
+                    textarea {
+                        min-height: min(14vh, 28vw);
+                        padding: min(1.6vh, 3.5vw);
+                        font-size: min(1.7vh, 3.6vw);
+                    }
+                }
+            }
         }
     }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+main.blog-detail-page .content-container {
+    animation: fadeIn 0.5s ease-out;
 }

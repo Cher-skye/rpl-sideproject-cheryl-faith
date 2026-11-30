@@ -1,17 +1,5 @@
-// to provide metadata for slug pages
-// export async function generateMetadata({ params }: {params: Promise<{slug: string}>}) {
-//   const {slug}:any = await params;
-//   const post = await getPost(slug);
-//   return {
-//     title: post.title,
-//     description: post.excerpt,
-//     alternates: {canonical: `/blog/${slug}`}
-//   }
-// }
-
 import "./BlogDetail.css";
 import { Suspense } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import Navbar from "@/app/blog/navbar/Navbar";
@@ -87,7 +75,12 @@ async function BlogArticleContent({
                 </div>
 
                 <div className="detail-body">
-                    <p>{blog.content || blog.desc}</p>
+                    {/*<p>{blog.content || blog.desc}</p>*/}
+                    <p>Administrators of Team Cloud organizations can export public data from their organization via the organization settings menu. The exports include all the data that appears in public streams, and can be used to migrate from Team Cloud to self-hosting Team. Note that exporting private data is a separate process that requires contacting Team Support.<br /><br />
+                        Due to a bug in the public export code, exports of public data contained all uploaded files, even those from private messages and private streams. This may have allowed organization owners or administrators to extract uploaded files that they were not otherwise allowed to access. The content of non-public messages was never included in public exports.<br /><br />
+                        This bug has existed since the public export feature was implemented in August 2019. We have deleted all existing Team Cloud exports from our servers, and will be making changes to auto-expire all exports after 7 days in the future. This bug was fixed for self-hosted users in the Team Server 5.4 release.<br /><br />
+                        We have notified by email all administrators and users in non-deactivated Team Cloud organizations who may have been impacted by this bug. As many organizations have never exported their data, most Team Cloud users were not affected.<br /><br />
+                        We would like to thank Antoine Benoist for bringing this issue to our attention.</p>
                 </div>
             </article>
 
@@ -103,7 +96,9 @@ async function BlogArticleContent({
                 <div className="written-by-info">
                     <span className="written-label">WRITTEN BY</span>
                     <h3 className="author-name">{blog.name}</h3>
-                    <p className="author-bio">COO at Team. Author of the upcoming book on Team Management and Leadership.</p>
+                    <p className="author-bio">
+                        COO at Team. Author of the upcoming book on Team Management and Leadership.
+                    </p>
                 </div>
             </section>
 
@@ -138,7 +133,6 @@ export default function DynamicBlogPage({
             <main className="blog-detail-page">
                 <div className="wrap-container">
                     <div className="content-container">
-
                         <Suspense fallback={<p>Loading article...</p>}>
                             <BlogArticleContent params={params} />
                         </Suspense>

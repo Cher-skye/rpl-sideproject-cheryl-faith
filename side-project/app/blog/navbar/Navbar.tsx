@@ -8,7 +8,7 @@ const navData = {
     logo: "team",
     logoHref: "/home",
     navLinks: [
-        { label: "Product", href: "/product" },
+        { label: "Product", href: "/home" },
         { label: "Blog", href: "/blog" },
         { label: "Support", href: "/support" },
         { label: "Log In", href: "/login" },

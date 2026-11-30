@@ -170,7 +170,7 @@ footer.footer-section {
         }
     }
 
-    /* LAPTOP KECIL / TRANSISI MENUJU TABLET */
+    /* LAPTOP KECIL */
     @media screen and (max-width: 1366px) and (min-width: 1025px) {
         .content-container {
             padding: min(8vh, 5vw) min(8vh, 8vw) min(5vh, 3vw) min(8vh, 8vw);
@@ -271,7 +271,7 @@ footer.footer-section {
             gap: min(4vh, 8vw);
         }
 
-        /* 1. Logo team. dan deskripsi */
+        /* logo dan desc */
         .footer-brand {
             order: 1;
             gap: min(1.5vh, 3vw);
@@ -285,7 +285,7 @@ footer.footer-section {
             }
         }
 
-        /* 2. Stay up to date tepat di bawah logo & deskripsi */
+        /* Stay up to date */
         .footer-newsletter {
             order: 2;
             max-width: min(50vh, 85vw);
@@ -314,7 +314,7 @@ footer.footer-section {
             }
         }
 
-        /* 3. Daftar link (Company, Features, Contact Us) di bawahnya */
+        /* Daftar link */
         .footer-links-group {
             order: 3;
             display: flex;

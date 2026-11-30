@@ -6,8 +6,17 @@ import { useEffect, useState } from "react";
 
 const navData = {
     logo: "team",
-    navLinks: ["Product", "Blog", "Support", "Log In"],
-    navCta: "Get Access",
+    logoHref: "/home",
+    navLinks: [
+        { label: "Product", href: "/home" },
+        { label: "Blog", href: "/blog" },
+        { label: "Support", href: "/support" },
+        { label: "Log In", href: "/log-in" },
+    ],
+    navCta: {
+        label: "Get Access",
+        href: "/get-access",
+    },
 };
 
 export default function Navbar() {
@@ -20,11 +29,7 @@ export default function Navbar() {
 
         const handleScroll = () => {
             const currentScrollY = window.scrollY;
-            if (currentScrollY > 40) {
-                setIsScrolled(true);
-            } else {
-                setIsScrolled(false);
-            }
+            setIsScrolled(currentScrollY > 40);
 
             if (menuOpen) {
                 setIsHidden(false);
@@ -32,7 +37,6 @@ export default function Navbar() {
                 return;
             }
 
-            // Hide
             if (currentScrollY > lastScrollY && currentScrollY > 80) {
                 setIsHidden(true);
             } else if (currentScrollY < lastScrollY) {
@@ -46,7 +50,6 @@ export default function Navbar() {
         return () => window.removeEventListener("scroll", handleScroll);
     }, [menuOpen]);
 
-    // close onclick
     const handleLinkClick = () => {
         setMenuOpen(false);
     };
@@ -59,23 +62,28 @@ export default function Navbar() {
         >
             <div className="navbar-wrap">
                 <nav className="navbar">
-                    <Link href="/home" className="nav-logo" style={{ textDecoration: "none" }}>
+                    <Link
+                        href={navData.logoHref}
+                        className="nav-logo"
+                        style={{ textDecoration: "none" }}
+                    >
                         {navData.logo}
                         <span>.</span>
                     </Link>
 
                     {/* Desktop */}
                     <div className="nav-menu">
-                        {navData.navLinks.map((item, idx) => (
-                            <Link
-                                key={idx}
-                                href={`/${item.toLowerCase().replace(" ", "-")}`}
-                            >
-                                {item}
+                        {navData.navLinks.map((item) => (
+                            <Link key={item.href} href={item.href}>
+                                {item.label}
                             </Link>
                         ))}
-                        <Link href="/get-access" className="btn-nav" style={{ textDecoration: "none" }}>
-                            {navData.navCta}
+                        <Link
+                            href={navData.navCta.href}
+                            className="btn-nav"
+                            style={{ textDecoration: "none" }}
+                        >
+                            {navData.navCta.label}
                         </Link>
                     </div>
 
@@ -83,7 +91,7 @@ export default function Navbar() {
                     <button
                         type="button"
                         className={`hamburger ${menuOpen ? "active" : ""}`}
-                        onClick={() => setMenuOpen(!menuOpen)}
+                        onClick={() => setMenuOpen((prev) => !prev)}
                         aria-label="Toggle Menu"
                         aria-expanded={menuOpen}
                     >
@@ -97,22 +105,22 @@ export default function Navbar() {
             {/* Dropdown */}
             <div className={`mobile-dropdown ${menuOpen ? "open" : ""}`}>
                 <div className="mobile-links">
-                    {navData.navLinks.map((item, idx) => (
+                    {navData.navLinks.map((item) => (
                         <Link
-                            key={idx}
-                            href={`/${item.toLowerCase().replace(" ", "-")}`}
+                            key={item.href}
+                            href={item.href}
                             onClick={handleLinkClick}
                         >
-                            {item}
+                            {item.label}
                         </Link>
                     ))}
                     <Link
-                        href="/get-access"
+                        href={navData.navCta.href}
                         className="btn-nav-mobile"
                         onClick={handleLinkClick}
                         style={{ textDecoration: "none" }}
                     >
-                        {navData.navCta}
+                        {navData.navCta.label}
                     </Link>
                 </div>
             </div>
